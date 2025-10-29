@@ -1,0 +1,55 @@
+<div class="p-6 bg-white rounded-xl shadow-md">
+  <h2 class="text-2xl font-bold text-gray-800 mb-6">Cobros pendientes</h2>
+
+  <div class="overflow-x-auto rounded-lg border border-gray-200">
+    <table class="min-w-full divide-y divide-gray-200 text-sm text-left">
+      <thead class="bg-gray-100 text-gray-700 font-semibold">
+        <tr>
+          <th class="px-4 py-3">Servicio</th>
+          <th class="px-4 py-3">Monto</th>
+          <th class="px-4 py-3">Fecha límite</th>
+          <th class="px-4 py-3 text-center">Seleccionar</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-100 bg-white">
+        <tr *ngFor="let cobro of cobros" class="hover:bg-gray-50">
+          <td class="px-4 py-2">
+            {{ cobro.idServicio === 25 ? 'Servicio mensual' : 'Reinstalación' }}
+          </td>
+          <td class="px-4 py-2">Q{{ cobro.montoCobro }}</td>
+          <td class="px-4 py-2">{{ cobro.fechaLimitePago | date }}</td>
+          <td class="px-4 py-2 text-center">
+            <input
+              type="checkbox"
+              class="w-5 h-5 text-blue-600 rounded"
+              [(ngModel)]="cobro.seleccionado"
+            />
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Resumen del total -->
+  <div class="mt-4 text-right"*ngIf="tieneCobrosSeleccionados()"
+>
+    <span class="text-gray-600 text-sm mr-2">Total a pagar:</span>
+    <span class="text-lg font-semibold text-green-600">
+      Q{{ calcularTotal() | number: '1.2-2' }}
+    </span>
+  </div>
+
+  <!-- Botones -->
+  <div class="flex justify-end mt-6 space-x-4 items-center">
+    <button
+      (click)="pagarSeleccionados()"
+      class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition-all duration-200"
+    >
+      Pagar seleccionados
+    </button>
+
+    <!-- PayPal Button -->
+    <div *ngIf="tieneCobrosSeleccionados()"
+id="paypal-button-container"></div>
+  </div>
+</div>

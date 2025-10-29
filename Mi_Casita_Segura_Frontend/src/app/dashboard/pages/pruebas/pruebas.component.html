@@ -1,0 +1,17 @@
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+  <!-- Cámara 1 -->
+  <div>
+    <h2 class="text-white font-bold mb-2">Cámara 1</h2>
+    <video #video1 autoplay playsinline width="640" height="480" class="border border-gray-400 rounded"></video>
+    <p *ngIf="qr1" class="text-green-400 mt-2">QR 1: {{ qr1 }}</p>
+    <p *ngIf="timer1 !== null" class="text-yellow-400 mt-2">Reiniciando cámara 1 en {{ timer1 }}s...</p>
+  </div>
+
+  <!-- Cámara 2 -->
+  <div>
+    <h2 class="text-white font-bold mb-2">Cámara 2</h2>
+    <video #video2 autoplay playsinline width="640" height="480" class="border border-gray-400 rounded"></video>
+    <p *ngIf="qr2" class="text-green-400 mt-2">QR 2: {{ qr2 }}</p>
+    <p *ngIf="timer2 !== null" class="text-yellow-400 mt-2">Reiniciando cámara 2 en {{ timer2 }}s...</p>
+  </div>
+</div>

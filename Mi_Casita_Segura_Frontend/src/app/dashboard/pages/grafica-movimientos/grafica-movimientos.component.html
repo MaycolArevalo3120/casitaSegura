@@ -1,0 +1,22 @@
+<button *ngIf="resumenData.length" (click)="exportarExcel(resumenData)" class="bg-green-600 text-white px-4 py-2 rounded">
+  Exportar a Excel
+</button><button (click)="exportarPDF()" class="mt-4 bg-red-500 text-white px-4 py-2 rounded">
+  Exportar PDF
+</button>
+
+<div id="contenedorExportable">
+
+
+
+
+<div class="p-6 bg-white rounded-xl shadow-md">
+  <label class="font-bold block mb-2">Selecciona un rango de fechas:</label>
+  <div class="flex gap-4 mb-4">
+    <input type="date" [(ngModel)]="fechaInicio" class="border p-2 rounded" />
+    <input type="date" [(ngModel)]="fechaFin" class="border p-2 rounded" />
+    <button (click)="buscarRango()" class="bg-blue-500 text-white px-4 py-2 rounded">Buscar</button>
+  </div>
+
+  <canvas #chartCanvas></canvas>
+</div>
+</div>

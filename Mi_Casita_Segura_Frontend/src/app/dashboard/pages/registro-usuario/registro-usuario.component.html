@@ -1,0 +1,93 @@
+<div class="max-w-2xl mx-auto p-6 bg-white rounded-2xl shadow-lg">
+  <h2 class="text-2xl font-bold mb-4 text-center">Registro de Usuario</h2>
+  <div *ngIf="puedeCrearVisitante" class="mt-6 text-center">
+    <button (click)="abrirFormularioVisitante = true"
+            class="bg-green-600 text-white py-2 px-4 rounded-xl hover:bg-green-700">
+      Registrar Visitante
+    </button>
+  </div>
+  <app-form-visitante
+  *ngIf="abrirFormularioVisitante"
+  (cerrar)="abrirFormularioVisitante = false"
+  (visitanteCreado)="actualizarListaVisitantes()">
+</app-form-visitante>
+
+<br>
+<div *ngIf="puedeCrearUsuario" >
+<form [formGroup]="form" (ngSubmit)="submit()" class="space-y-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <input type="text" placeholder="Usuario" formControlName="username" class="input" />
+      <input type="password" placeholder="Contraseña" formControlName="password" class="input" />
+      <input type="text" placeholder="Nombre completo" formControlName="lastname" class="input" />
+      <input type="email" placeholder="Correo" formControlName="email" class="input" />
+      <input type="number" placeholder="DPI" formControlName="dpi" class="input" />
+      <input type="number" placeholder="Teléfono" formControlName="telefono" class="input" />
+      <input type="number" placeholder="Teléfono Emergencia" formControlName="telefonoEmergencia" class="input" />
+      <input type="date" formControlName="fechaNacimiento" class="input" />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Residencia</label>
+      <select formControlName="residencia" class="input">
+        <option value="">Selecciona una residencia</option>
+        <option *ngFor="let residencia of residencia" [value]="residencia.idResidencia">{{ residencia.lote }}</option>
+      </select>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Rol</label>
+      <select formControlName="role" class="input">
+        <option value="">Selecciona un rol</option>
+        <option *ngFor="let rol of roles; trackBy: trackById" [value]="rol.idRole">{{ rol.name }}</option>
+
+      </select>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Tipo de QR</label>
+      <select formControlName="tipoQR" class="input">
+        <option value="" disabled>Selecciona un tipo de QR</option>
+        <option value="Permanente">Permanente</option>
+        <option value="Días">Intento</option>
+      </select>
+    </div>
+
+    <!-- Mostrar el campo de número de días solo si se selecciona "Días" -->
+    <div *ngIf="form.get('tipoQR')?.value === 'Días'">
+      <label class="block text-sm font-medium mb-1">Cantidad de Intentos</label>
+      <input type="number" min="1" formControlName="numeroDias" class="input" placeholder="Ingrese número de días" />
+    </div>
+
+
+    <button type="submit" class="mt-4 w-full bg-blue-600 text-white py-2 rounded-xl hover:bg-blue-700">
+      Registrar Usuario
+    </button>
+  </form>
+</div>
+<app-tabla-visitantes *ngIf="visitantes.length > 0" [visitantes]="visitantes"></app-tabla-visitantes>
+
+
+
+
+
+</div>
+  <!-- Tailwind input helper -->
+<style>
+  .input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #d1d5db;
+    /* gray-300 */
+    border-radius: 0.75rem;
+    /* rounded-xl */
+    outline: none;
+    transition: box-shadow 0.2s;
+  }
+
+  .input:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px #60a5fa;
+    /* blue-400 */
+    border-color: #60a5fa;
+  }
+</style>

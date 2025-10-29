@@ -1,0 +1,62 @@
+<div class="max-w-5xl mx-auto mt-6 grid grid-cols-1 md:grid-cols-4 gap-4">
+  <!-- 🔹 Bandeja de entrada para el GUARDIA -->
+  <div *ngIf="rolUsuario === 'GUARDIA_EMERGENCIAS'" class="col-span-1 border rounded p-3 bg-gray-50 shadow">
+    <h3 class="text-lg font-semibold mb-2">📥 Conversaciones</h3>
+    <ul class="space-y-2 max-h-[400px] overflow-y-auto">
+      <li *ngFor="let usuario of guardias">
+        <button
+          (click)="onSeleccionUsuarioEscritor(usuario)"
+          class="w-full text-left px-3 py-2 rounded hover:bg-blue-100"
+          [class.bg-blue-200]="usuario === usuarioDestino">
+          {{ usuario }}
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 🔹 Selector de guardias para el USUARIO -->
+  <div *ngIf="rolUsuario === 'USER'" class="col-span-1 md:col-span-4 border rounded p-3 bg-gray-50 shadow mb-4">
+    <label class="block mb-2 font-semibold">Selecciona un guardia:</label>
+    <select [(ngModel)]="usuarioDestino" (change)="onSeleccionGuardia()" class="w-full p-2 border rounded">
+      <option *ngFor="let guardia of guardias" [value]="guardia">{{ guardia }}</option>
+    </select>
+  </div>
+
+  <!-- 🔹 Chat principal -->
+  <div class="col-span-1 md:col-span-3 border rounded p-4 shadow bg-white flex flex-col h-[500px]">
+    <div class="mb-2">
+      <h2 class="text-xl font-bold">
+        💬 Chat con <span class="text-blue-600">{{ usuarioDestino || '...' }}</span>
+      </h2>
+    </div>
+
+    <!-- 📨 Lista de mensajes -->
+    <div class="flex-grow overflow-y-auto border rounded p-3 bg-gray-100 mb-4" id="chat-mensajes">
+      <div *ngIf="mensajes.length === 0" class="text-center text-gray-400 mt-20">
+        No hay mensajes aún
+      </div>
+
+      <div *ngFor="let msg of mensajes" [ngClass]="{'text-right': msg.from === usuarioActual}">
+        <div class="inline-block bg-blue-100 px-3 py-1 rounded mb-1">
+          <strong>{{ msg.from === usuarioActual ? 'Tú' : msg.from }}:</strong> {{ msg.mensaje }}
+        </div>
+      </div>
+    </div>
+
+    <!-- 📝 Área de escritura -->
+    <div class="flex gap-2">
+      <input
+        type="text"
+        [(ngModel)]="mensaje"
+        placeholder="Escribe tu mensaje..."
+        class="flex-grow p-2 border rounded"
+        [disabled]="!usuarioDestino" />
+      <button
+        (click)="enviarMensaje()"
+        [disabled]="!usuarioDestino"
+        class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 disabled:bg-gray-400">
+        Enviar
+      </button>
+    </div>
+  </div>
+</div>

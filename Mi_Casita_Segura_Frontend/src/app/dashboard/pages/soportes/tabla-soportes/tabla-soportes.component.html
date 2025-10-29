@@ -1,0 +1,33 @@
+<div class="overflow-x-auto">
+  <table class="min-w-full bg-white border border-gray-200">
+    <thead>
+      <tr class="bg-gray-100 text-gray-700 text-sm uppercase">
+        <th class="px-6 py-3 border">Asunto</th>
+        <th class="px-6 py-3 border">Descripción</th>
+        <th class="px-6 py-3 border">Estado</th>
+        <th class="px-6 py-3 border" *ngIf="rolReal">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let soporte of datos" class="text-gray-700">
+        <td class="px-6 py-4 border">{{ soporte.asunto }}</td>
+        <td class="px-6 py-4 border">{{ soporte.descripcion }}</td>
+        <td class="px-6 py-4 border" >
+          <span [ngClass]="{
+            'text-yellow-500': soporte.estado === 0,
+            'text-green-600': soporte.estado === 1
+          }">
+            {{ soporte.estado === 0 ? 'Pendiente' : 'Atendido' }}
+          </span>
+        </td>
+        <td class="px-6 py-4 border text-center"  *ngIf="rolReal">
+          <button *ngIf="soporte.estado === 0 && rolReal" (click)="marcarAtendido(soporte)"
+            class="bg-green-500 hover:bg-green-700 text-white text-sm py-1 px-3 rounded">
+            Marcar como atendido
+          </button>
+          <span *ngIf="soporte.estado === 1 && rolReal" class="text-xs text-gray-400">Ya atendido</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

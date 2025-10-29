@@ -1,0 +1,35 @@
+<div class="overflow-x-auto mt-6">
+  <table class="min-w-full bg-white border border-gray-300 text-sm">
+    <thead>
+      <tr class="bg-gray-100 text-gray-700 uppercase text-xs">
+        <th class="px-4 py-2">Usuario</th>
+        <th class="px-4 py-2">Correo</th>
+        <th class="px-4 py-2">Teléfono</th>
+        <th class="px-4 py-2">QR</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let visitante of visitantes" class="border-t text-gray-800">
+        <td class="px-4 py-2">{{ visitante.username }}</td>
+        <td class="px-4 py-2">{{ visitante.email }}</td>
+        <td class="px-4 py-2">{{ visitante.telefono }}</td>
+        <td class="px-4 py-2 text-center">
+          <button (click)="generarQR(visitante)" class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">
+            Mostrar QR
+          </button>
+          <button *ngIf="visible[visitante.idUsuario]" (click)="ocultarQR(visitante.idUsuario)" class="ml-2 text-xs text-gray-500 hover:underline">Ocultar</button>
+          <div *ngIf="visible[visitante.idUsuario]" class="mt-2 text-center">
+  <img [src]="qrsGenerados[visitante.idUsuario]" alt="QR generado" width="150" height="150" />
+  <br />
+  <a [href]="qrsGenerados[visitante.idUsuario]"
+     [download]="'QR_' + visitante.username + '.png'"
+     class="inline-block mt-2 bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700">
+    Descargar QR
+  </a>
+</div>
+
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

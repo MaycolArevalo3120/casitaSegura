@@ -1,0 +1,12 @@
+<div *ngIf="esSoporte">
+    <h2 class="text-2xl font-bold mb-4 text-center">Soportes Pendientes</h2>
+  <app-tabla-soportes [datos]="pendientes" (atender)="atenderSoporte($event)"></app-tabla-soportes>
+
+  <h2 class="text-2xl font-bold mb-4 text-center">Soportes Atendidos</h2>
+  <app-tabla-soportes [datos]="atendidos"></app-tabla-soportes>
+</div>
+
+<div *ngIf="!esSoporte">
+  <app-form-soporte (creado)="actualizarListado()"></app-form-soporte>
+  <app-tabla-soportes [datos]="misSoportes"></app-tabla-soportes>
+</div>

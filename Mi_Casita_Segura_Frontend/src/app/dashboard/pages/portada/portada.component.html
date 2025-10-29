@@ -1,0 +1,128 @@
+<app-header></app-header>
+
+<!-- Hero con video -->
+<section class="relative h-screen w-full overflow-hidden bg-gray-900">
+  <iframe
+    class="absolute inset-0 w-full h-full object-cover opacity-70"
+    src="https://www.youtube.com/embed/Wnw4PEvBavQ?autoplay=1&mute=1&loop=1&playlist=Wnw4PEvBavQ&controls=0&showinfo=0&modestbranding=1"
+    frameborder="0"
+    allow="autoplay; fullscreen"
+    allowfullscreen>
+  </iframe>
+
+  <!-- Capa oscura -->
+  <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-gray-900/80 to-gray-900"></div>
+
+  <!-- Contenido centrado -->
+  <div class="relative z-10 flex flex-col items-center justify-center text-center h-full text-white px-6">
+    <h1 class="text-5xl md:text-6xl font-extrabold mb-4 text-blue-400 drop-shadow-lg">
+      Residencial Mi Casita Segura
+    </h1>
+
+    <p class="text-lg text-gray-300 mb-8 max-w-2xl">
+      Un espacio pensado para tu tranquilidad, rodeado de naturaleza, seguridad y confort.
+    </p>
+
+    <!-- Botones de navegación -->
+    <div class="flex flex-wrap justify-center gap-4">
+      <a routerLink="/inmobiliaria"
+         class="flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg font-semibold transition transform hover:scale-105">
+      </a>
+      <a routerLink="/areas-verdes"
+         class="flex items-center gap-2 px-6 py-3 bg-green-600 hover:bg-green-700 rounded-lg font-semibold transition transform hover:scale-105">
+      </a>
+      <a routerLink="/amenidades"
+         class="flex items-center gap-2 px-6 py-3 bg-blue-400 hover:bg-blue-500 rounded-lg font-semibold transition transform hover:scale-105 text-gray-900">
+      </a>
+      <a routerLink="/ubicacion"
+         class="flex items-center gap-2 px-6 py-3 bg-gray-700 hover:bg-gray-600 rounded-lg font-semibold transition transform hover:scale-105">
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Sección inspiracional tipo Cayalá -->
+<section class="py-20 bg-gray-100 text-center text-gray-800">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-2xl md:text-3xl font-semibold text-gray-700 mb-2">
+      CONOCE TODO LO QUE MI CASITA SEGURA TIENE PARA OFRECERTE
+    </h2>
+    <h3 class="text-3xl md:text-4xl font-bold text-blue-700 mb-12">
+      TODO A POCOS PASOS DE DISTANCIA.
+    </h3>
+
+    <!-- Galería visual -->
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+      <!-- Tarjeta 1 -->
+      <div class="relative overflow-hidden rounded-2xl group cursor-pointer">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
+             alt="Casas modernas"
+             class="w-full h-72 object-cover brightness-75 group-hover:brightness-100 group-hover:scale-110 transition duration-700 ease-in-out">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-70"></div>
+        <div class="absolute bottom-4 left-4 text-left text-white">
+          <h4 class="text-lg font-semibold">Casas Modernas</h4>
+          <p class="text-sm text-gray-300">Diseños contemporáneos y funcionales</p>
+        </div>
+      </div>
+
+      <!-- Tarjeta 2 -->
+      <div class="relative overflow-hidden rounded-2xl group cursor-pointer">
+        <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=900&q=80"
+             alt="Familias felices"
+             class="w-full h-72 object-cover brightness-75 group-hover:brightness-100 group-hover:scale-110 transition duration-700 ease-in-out">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-70"></div>
+        <div class="absolute bottom-4 left-4 text-left text-white">
+          <h4 class="text-lg font-semibold">Familias Felices</h4>
+          <p class="text-sm text-gray-300">Ambientes seguros y amigables</p>
+        </div>
+      </div>
+
+      <!-- Tarjeta 3 -->
+      <div class="relative overflow-hidden rounded-2xl group cursor-pointer">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80"
+             alt="Áreas verdes"
+             class="w-full h-72 object-cover brightness-75 group-hover:brightness-100 group-hover:scale-110 transition duration-700 ease-in-out">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-70"></div>
+        <div class="absolute bottom-4 left-4 text-left text-white">
+          <h4 class="text-lg font-semibold">Áreas Verdes</h4>
+          <p class="text-sm text-gray-300">Naturaleza que inspira bienestar</p>
+        </div>
+      </div>
+
+      <!-- Tarjeta 4 -->
+      <div class="relative overflow-hidden rounded-2xl group cursor-pointer">
+        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80"
+             alt="Amenidades exclusivas"
+             class="w-full h-72 object-cover brightness-75 group-hover:brightness-100 group-hover:scale-110 transition duration-700 ease-in-out">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-70"></div>
+        <div class="absolute bottom-4 left-4 text-left text-white">
+          <h4 class="text-lg font-semibold">Amenidades Exclusivas</h4>
+          <p class="text-sm text-gray-300">Espacios para tu bienestar y recreación</p>
+        </div>
+      </div>
+
+      <!-- Tarjeta 5 -->
+      <div class="relative overflow-hidden rounded-2xl group cursor-pointer">
+        <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=900&q=80"
+             alt="Ubicación privilegiada"
+             class="w-full h-72 object-cover brightness-75 group-hover:brightness-100 group-hover:scale-110 transition duration-700 ease-in-out">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-70"></div>
+        <div class="absolute bottom-4 left-4 text-left text-white">
+          <h4 class="text-lg font-semibold">Ubicación Privilegiada</h4>
+          <p class="text-sm text-gray-300">Cerca de todo, lejos del ruido</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Cierre -->
+<section class="bg-blue-900 text-white py-16 text-center">
+  <h2 class="text-3xl md:text-4xl font-bold mb-4">Vivir bien, comienza aquí</h2>
+  <p class="max-w-3xl mx-auto text-lg text-gray-200">
+    En Mi Casita Segura, cada detalle está diseñado para ofrecerte un entorno seguro, natural y moderno.  
+    Bienvenido a la nueva forma de vivir en armonía.
+  </p>
+</section>
+
+<app-footer></app-footer>
